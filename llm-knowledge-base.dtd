@@ -1,0 +1,34 @@
+<!ELEMENT llmKnowledgeBase (metadata, stages, architectures)>
+<!ATTLIST llmKnowledgeBase
+    version CDATA #REQUIRED
+    topic CDATA #REQUIRED
+    xmlns:xsi CDATA #IMPLIED
+    xsi:noNamespaceSchemaLocation CDATA #IMPLIED>
+
+<!ELEMENT metadata (author, lastUpdated, validatorReference)>
+<!ELEMENT author (#PCDATA)>
+<!ELEMENT lastUpdated (#PCDATA)>
+<!ELEMENT validatorReference (#PCDATA)>
+
+<!ELEMENT stages (stage+)>
+<!ELEMENT stage (name, inputFormat, outputFormat, mechanism, example)>
+<!ATTLIST stage
+    id ID #REQUIRED
+    order CDATA #REQUIRED>
+
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT inputFormat (#PCDATA)>
+<!ELEMENT outputFormat (#PCDATA)>
+<!ELEMENT mechanism (#PCDATA)>
+<!ELEMENT example (#PCDATA)>
+
+<!ELEMENT architectures (architecture+)>
+<!ELEMENT architecture (family, contextWindowTokens, attentionComplexity, introducedYear)>
+<!ATTLIST architecture
+    id ID #REQUIRED
+    paradigm (decoder-only|encoder-only|encoder-decoder) #REQUIRED>
+
+<!ELEMENT family (#PCDATA)>
+<!ELEMENT contextWindowTokens (#PCDATA)>
+<!ELEMENT attentionComplexity (#PCDATA)>
+<!ELEMENT introducedYear (#PCDATA)>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" role="img" aria-label="Semantic Vector Embeddings Plot">
+  <rect width="600" height="380" rx="16" fill="#0f172a"/>
+  <text x="30" y="42" fill="#a78bfa" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">2. Semantic Embedding Space</text>
+  <text x="30" y="66" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Similar meanings cluster together; vector arithmetic encodes analogies</text>
+
+  <rect x="36" y="88" width="528" height="260" rx="14" fill="#1e1b4b" stroke="#4338ca" stroke-width="1.5"/>
+  <!-- Axes -->
+  <line x1="80" y1="316" x2="530" y2="316" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="80" y1="110" x2="80" y2="316" stroke="#64748b" stroke-width="1.5"/>
+  <text x="455" y="336" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Gender / Role Axis</text>
+  <text x="90" y="124" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Royalty Axis</text>
+
+  <!-- Vector analogy parallelogram -->
+  <line x1="180" y1="260" x2="360" y2="260" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="210" y1="160" x2="390" y2="160" stroke="#34d399" stroke-width="2.5"/>
+  <line x1="180" y1="260" x2="210" y2="160" stroke="#a78bfa" stroke-width="2"/>
+  <line x1="360" y1="260" x2="390" y2="160" stroke="#a78bfa" stroke-width="2"/>
+
+  <circle cx="180" cy="260" r="8" fill="#38bdf8"/><text x="148" y="284" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">man</text>
+  <circle cx="360" cy="260" r="8" fill="#38bdf8"/><text x="335" y="284" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">woman</text>
+  <circle cx="210" cy="160" r="8" fill="#34d399"/><text x="192" y="145" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">king</text>
+  <circle cx="390" cy="160" r="9" fill="#fbbf24"/><text x="370" y="145" fill="#fef3c7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">queen</text>
+
+  <!-- Nearby cluster -->
+  <circle cx="480" cy="210" r="6" fill="#f472b6"/><text x="455" y="232" fill="#fbcfe8" font-family="Segoe UI, Arial, sans-serif" font-size="12">syntax</text>
+  <circle cx="505" cy="235" r="6" fill="#f472b6"/><text x="480" y="256" fill="#fbcfe8" font-family="Segoe UI, Arial, sans-serif" font-size="12">grammar</text>
+
+  <rect x="115" y="290" width="370" height="22" rx="6" fill="#312e81"/>
+  <text x="300" y="305" text-anchor="middle" fill="#e0e7ff" font-family="Consolas, monospace" font-size="12">vec("king") - vec("man") + vec("woman") ≈ vec("queen")</text>
+</svg>

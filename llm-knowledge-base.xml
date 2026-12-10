@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE llmKnowledgeBase SYSTEM "llm-knowledge-base.dtd">
+<llmKnowledgeBase version="1.0"
+                  topic="How Large Language Models Understand Human Language"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="llm-knowledge-base.xsd">
+  <metadata>
+    <author>LLM Web Architecture Lab</author>
+    <lastUpdated>2026-12-10</lastUpdated>
+    <validatorReference>https://www.xmlvalidation.com</validatorReference>
+  </metadata>
+
+  <stages>
+    <stage id="S1" order="1">
+      <name>Tokenization</name>
+      <inputFormat>Raw Unicode String</inputFormat>
+      <outputFormat>Integer Token Sequence</outputFormat>
+      <mechanism>Splits human text into subword units using Byte-Pair Encoding (BPE) so common and rare words map cleanly to vocabulary IDs.</mechanism>
+      <example>"Understanding" splits into ["Under", "stand", "ing"]</example>
+    </stage>
+    <stage id="S2" order="2">
+      <name>Vector Embedding and Positional Encoding</name>
+      <inputFormat>Integer Token Sequence</inputFormat>
+      <outputFormat>Dense Matrix (Sequence x Hidden Dimension)</outputFormat>
+      <mechanism>Looks up a high-dimensional semantic vector for each token and injects word-order signals so position matters.</mechanism>
+      <example>vec("king") - vec("man") + vec("woman") approximates vec("queen")</example>
+    </stage>
+    <stage id="S3" order="3">
+      <name>Multi-Head Self-Attention</name>
+      <inputFormat>Contextual Token Vectors</inputFormat>
+      <outputFormat>Attended Representation Vectors</outputFormat>
+      <mechanism>Computes Query, Key, and Value dot products across every pair of tokens, resolving ambiguous words from surrounding context.</mechanism>
+      <example>"bank" attends strongly to "river" rather than "loan" in "The river bank flooded"</example>
+    </stage>
+    <stage id="S4" order="4">
+      <name>Feed-Forward Reasoning Layers</name>
+      <inputFormat>Attended Representation Vectors</inputFormat>
+      <outputFormat>Refined Deep Feature Vectors</outputFormat>
+      <mechanism>Applies nonlinear transformations and residual connections across dozens of Transformer blocks to extract syntax, facts, and intent.</mechanism>
+      <example>Early layers track grammar; deeper layers track logic and discourse structure</example>
+    </stage>
+    <stage id="S5" order="5">
+      <name>Softmax Next-Token Prediction</name>
+      <inputFormat>Final Layer Logits</inputFormat>
+      <outputFormat>Probability Distribution Over Vocabulary</outputFormat>
+      <mechanism>Converts raw scores into probabilities and samples the most coherent next token autoregressively until completion.</mechanism>
+      <example>After "Gravity pulls objects toward", "Earth" receives high probability</example>
+    </stage>
+  </stages>
+
+  <architectures>
+    <architecture id="A1" paradigm="decoder-only">
+      <family>GPT / Autoregressive Transformer</family>
+      <contextWindowTokens>128000</contextWindowTokens>
+      <attentionComplexity>0.50</attentionComplexity>
+      <introducedYear>2018</introducedYear>
+    </architecture>
+    <architecture id="A2" paradigm="encoder-only">
+      <family>BERT / Bidirectional Understanding</family>
+      <contextWindowTokens>512</contextWindowTokens>
+      <attentionComplexity>1.00</attentionComplexity>
+      <introducedYear>2018</introducedYear>
+    </architecture>
+    <architecture id="A3" paradigm="encoder-decoder">
+      <family>T5 / Sequence-to-Sequence</family>
+      <contextWindowTokens>32768</contextWindowTokens>
+      <attentionComplexity>0.75</attentionComplexity>
+      <introducedYear>2019</introducedYear>
+    </architecture>
+  </architectures>
+</llmKnowledgeBase>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="ParadigmType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="decoder-only"/>
+      <xs:enumeration value="encoder-only"/>
+      <xs:enumeration value="encoder-decoder"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="llmKnowledgeBase">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="metadata">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="author" type="xs:string"/>
+              <xs:element name="lastUpdated" type="xs:date"/>
+              <xs:element name="validatorReference" type="xs:anyURI"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="stages">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="stage" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="name" type="xs:string"/>
+                    <xs:element name="inputFormat" type="xs:string"/>
+                    <xs:element name="outputFormat" type="xs:string"/>
+                    <xs:element name="mechanism" type="xs:string"/>
+                    <xs:element name="example" type="xs:string"/>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="order" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="architectures">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="architecture" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="family" type="xs:string"/>
+                    <xs:element name="contextWindowTokens" type="xs:positiveInteger"/>
+                    <xs:element name="attentionComplexity" type="xs:decimal"/>
+                    <xs:element name="introducedYear" type="xs:gYear"/>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="paradigm" type="ParadigmType" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string" use="required"/>
+      <xs:attribute name="topic" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

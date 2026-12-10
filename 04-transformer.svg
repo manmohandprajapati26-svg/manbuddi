@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" role="img" aria-label="Transformer Architecture Block Diagram">
+  <rect width="600" height="380" rx="16" fill="#0f172a"/>
+  <text x="30" y="42" fill="#f472b6" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">4. Transformer Decoder Stack</text>
+  <text x="30" y="66" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Stacked blocks refine meaning from raw tokens to deep reasoning</text>
+
+  <!-- Stack bottom to top -->
+  <rect x="120" y="304" width="360" height="44" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="300" y="331" text-anchor="middle" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">Token Embeddings + Positional Encoding</text>
+
+  <path d="M300 304 L300 286" stroke="#94a3b8" stroke-width="2"/>
+
+  <rect x="96" y="138" width="408" height="148" rx="14" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="114" y="158" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">REPEATED N× LAYERS</text>
+
+  <rect x="130" y="228" width="340" height="44" rx="10" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+  <text x="300" y="255" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">Masked Multi-Head Self-Attention + Add &amp; Norm</text>
+
+  <path d="M300 228 L300 214" stroke="#94a3b8" stroke-width="2"/>
+
+  <rect x="130" y="170" width="340" height="44" rx="10" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+  <text x="300" y="197" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">Feed-Forward Network (MLP) + Add &amp; Norm</text>
+
+  <path d="M300 138 L300 120" stroke="#34d399" stroke-width="2.5"/>
+
+  <rect x="140" y="82" width="320" height="40" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="300" y="107" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Linear Projection + Softmax Output</text>
+</svg>
